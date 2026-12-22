@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geography Quiz: Chapters 3 and 4</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f3;--card:#fff;--fg:#1d2a22;--ac:#1f6f50;--ok:#cfeeda;--no:#f7d4d1}
+@media(prefers-color-scheme:dark){:root{--bg:#121714;--card:#1c2420;--fg:#e8efe9;--ac:#3c9c76;--ok:#1d4a32;--no:#5a2724}}
+body{margin:0 auto;max-width:720px;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+fieldset,#gate{background:var(--card);border:1px solid #8884;border-radius:10px;margin:0 0 12px;padding:12px}
+legend{font-weight:600;float:left;width:100%;margin-bottom:6px}
+label{display:block;clear:both;padding:5px 8px;border-radius:6px}
+.ok{background:var(--ok)}.no{background:var(--no)}
+button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:16px}
+input[type=password]{font-size:16px;padding:9px}
+h2{clear:both}#score{font-size:20px;font-weight:700}
+</style></head><body>
+<h1>Geography of Ethiopia and the Horn</h1>
+<p>Chapters 3 and 4 · 50 questions · 1 mark each</p>
+<div id="gate"><p>Enter the pattern to start:</p><input type="password" id="code" autocomplete="off"> <button id="go">Start</button><p id="msg" role="alert"></p></div>
+<form id="quiz" hidden><div id="list"></div><button>Submit</button> <button type="reset">Try again</button><p id="score" role="status"></p></form>
+<script>
+// Each line: question|correct answer|wrong|wrong|wrong
+const ch3=`The topography of Ethiopia was largely determined by geologic activity of which era?|Cenozoic|Mesozoic|Paleozoic|Precambrian
+What is the highest mountain in Ethiopia?|Ras Dashen (4,620 m)|Tulu Demtu (4,377 m)|Batu (4,307 m)|Guge (4,200 m)
+What is the lowest altitude given for Ethiopia’s relief?|125 m below sea level|25 m below sea level|225 m below sea level|500 m below sea level
+Which contour line is used to separate highlands from lowlands?|1,000 m|500 m|1,500 m|2,000 m
+About what share of Ethiopia’s area is highland?|56%|44%|37%|76%
+Which is a characteristic of the lowlands?|High prevalence of tropical diseases|Dense settlement|Lower temperature|High rainfall
+How many major physiographic divisions does Ethiopia have?|Three|Two|Four|Five
+Which river separates the Tigray Plateau from the Eritrean Plateau?|Mereb|Tekeze|Abay|Awash
+Which is the largest division of the Western Highlands?|North Central Massifs|Tigray Plateau|Shewa Plateau|Southwestern Highlands
+Which is the smallest of the Western Highlands?|Shewa Plateau|Tigray Plateau|North Central Massifs|Southwestern Highlands
+Which land bridge connects the Gonder–Gojjam mountains with those of Wello?|Yeju–Wadla Delanta|Debre Damo|Jemjem|Senetti
+The Shewa Plateau is a water divide for which river basins?|Abay, Omo and Awash|Tekeze, Mereb and Abay|Baro, Akobo and Omo|Genale, Weyb and Awash
+Which highlands are the wettest in Ethiopia?|Southwestern Highlands|Tigray Plateau|Hararghe Plateau|Arsi Highlands
+Which Western lowland is the exception to arid or semi-arid conditions?|Baro|Tekeze|Abay–Dinder|Ghibe
+The Sof Omar cave was cut by which river?|Weyb|Awash|Mereb|Dabus
+The Sidama Highlands are separated from the Bale Highlands by which valley?|Genale|Omo|Tekeze|Awash
+What is the highest mountain of the Hararghe Plateau?|Gara Muleta|Chilalo|Kaka|Abuye Meda
+What percentage of Ethiopia’s area does the Rift Valley cover?|18%|11%|28%|37%
+Which is the largest and widest part of the Rift Valley?|Afar Triangle|Main Ethiopian Rift|Chew Bahir Rift|Lakes Region
+The Main Ethiopian Rift extends from the Awash River to which lake?|Chamo|Ziway|Tana|Abe
+Which is the smallest and southernmost part of the Rift Valley?|Chew Bahir Rift|Main Ethiopian Rift|Afar Triangle|Danakil Depression
+How does rugged terrain affect farmland?|It is small and fragmented|It is large and regular|It is easy to mechanize|It is flat and continuous
+Which animals are well adapted to lower altitudes?|Camels and goats|Sheep and horses|Sheep and mules|Horses and donkeys
+What do highland people call themselves, according to the module?|Degegnas|Kollegnas|Pastoralists|Nomads
+Why are soils on steep slopes usually shallow?|Unstable material is prone to degradation|Rainfall never reaches them|Lakes cover them|They receive heavy deposition`;
+const ch4=`About what share of the Earth’s water is salty (seas and oceans)?|97.5%|71%|68.7%|2.5%
+Where is most of the Earth’s fresh water stored?|Glaciers|Groundwater|Permafrost|Surface water
+What is Ethiopia’s estimated surface water potential?|124.4 BCM|54.5 BCM|12.4 BCM|224 BCM
+The boundary that separates one river basin from another is a:|Water divide|River mouth|Tributary|Headwater
+How many broad drainage systems does Ethiopia have?|Three|Two|Five|Twelve
+What share of the annual water flow does the Western system carry?|60%|40%|25%|65%
+Which river basin in the Western system flows southward?|Ghibe (Omo)|Abay|Tekeze|Baro
+About how long does the Abay flow before joining the White Nile?|1,450 km|1,250 km|850 km|2,450 km
+What is the Tekeze called in Sudan?|Atbara|Sobat|Juba|White Nile
+The Baro and Akobo together form which river?|Sobat|Atbara|Juba|Blue Nile
+The Genale River is known in Somalia as the:|Juba|Sobat|Atbara|Wabishebelle
+Which river has the largest catchment area?|Wabishebelle|Abay|Genale|Awash
+Where does the Awash River end?|Lake Abe|Lake Turkana|Indian Ocean|Lake Ziway
+The Bilate River flows into which lake?|Abaya|Ziway|Tana|Langano
+According to Table 4.1, which river has the largest annual volume?|Abay|Baro-Akobo|Ghibe (Omo)|Wabishebelle
+What is the largest lake in Ethiopia?|Tana|Abaya|Chamo|Shala
+Which is the deepest lake listed in Table 4.2?|Shala|Ziway|Tana|Abaya
+Which of these is a man-made lake?|Koka|Ashenge|Hayk|Langano
+What is the estimated exploitable hydroelectric potential?|45,000 MW|4,000 MW|6,400 MW|1,870 MW
+Where and when was the first hydroelectric plant installed?|Akaki River, 1932|Awash River, 1952|Koka, 1960|Abay River, 1932
+What is Ethiopia’s estimated irrigation potential?|5.3 million hectares|3.5 million hectares|12 million hectares|1.3 million hectares
+Which is the only navigable river, in its lower course?|Baro|Abay|Awash|Tekeze
+Which drainage system has over 60% of the irrigated area?|Rift Valley|Western|Southeastern|Tekeze
+Which lake has the highest estimated fish potential?|Tana|Chamo|Ziway|Abaya
+Which invasive species threatens some lakes?|Water hyacinth|Tall grass|Water lily|Papyrus`;
+
+const $=id=>document.getElementById(id), answers=[];
+let n=0;
+[['Chapter 3: Topography',ch3],['Chapter 4: Drainage and Water Resources',ch4]].forEach(([title,data])=>{
+  $('list').insertAdjacentHTML('beforeend',`<h2>${title}</h2>`);
+  data.split('\n').forEach(line=>{
+    const [q,...o]=line.split('|'); answers.push(o[0]);
+    o.sort(()=>Math.random()-.5);
+    $('list').insertAdjacentHTML('beforeend',`<fieldset><legend>${n+1}. ${q}</legend>${o.map(x=>`<label><input type="radio" name="q${n}" value="${x}"> ${x}</label>`).join('')}</fieldset>`);
+    n++;
+  });
+});
+function unlock(){
+  if($('code').value.trim().toLowerCase()==='yimenu'){$('gate').hidden=true;$('quiz').hidden=false}
+  else $('msg').textContent='Wrong pattern. Try again.';
+}
+$('go').onclick=unlock;
+$('code').onkeydown=e=>{if(e.key==='Enter')unlock()};
+function clearMarks(){document.querySelectorAll('.ok,.no').forEach(e=>e.classList.remove('ok','no'));$('score').textContent=''}
+$('quiz').onsubmit=e=>{
+  e.preventDefault(); clearMarks(); let s=0;
+  answers.forEach((a,i)=>document.getElementsByName('q'+i).forEach(r=>{
+    if(r.value===a){r.parentNode.classList.add('ok'); if(r.checked)s++}
+    else if(r.checked)r.parentNode.classList.add('no');
+  }));
+  $('score').textContent=`Your score: ${s} / ${answers.length}`;
+};
+$('quiz').onreset=clearMarks;
+</script></body></html>
